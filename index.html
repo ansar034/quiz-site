@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>ANSAR-ERNAR-MAKSAT TEST</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    text-align: center;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: rgba(0,0,0,0.7);
+    padding: 20px;
+    border-radius: 15px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+input, textarea {
+    width: 90%;
+    padding: 10px;
+    margin: 8px;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    background: #00ffcc;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00ccaa;
+}
+
+.result {
+    font-size: 20px;
+    margin-top: 15px;
+    color: #00ffcc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>💻 Бағдарламалық тест</h1>
+
+<form id="quizForm" action="https://formsubmit.co/ansarneevic@gmail.com" method="POST">
+
+<input type="text" name="email" placeholder="Сенің почтаң" required>
+
+<!-- 20 сұрақ -->
+<div id="questions"></div>
+
+<input type="hidden" name="score" id="scoreInput">
+
+<button type="submit" onclick="calculateScore()">Жіберу 🚀</button>
+
+</form>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+const questions = [
+["Бағдарламалық жасақтама дегеніміз не?", "программа"],
+["Жүйелік ПО мысалы?", "операциялық жүйе"],
+["Қолданбалы ПО мысалы?", "word"],
+["ОЖ қызметі?", "ресурстарды басқару"],
+["Python не?", "тіл"],
+["Алгоритм деген не?", "қадам"],
+["Компилятор не істейді?", "аударады"],
+["Интерпретатор?", "жол"],
+["Bug деген не?", "қате"],
+["Update не үшін?", "жаңарту"],
+["Антивирус қызметі?", "қорғау"],
+["Open source деген не?", "ашық"],
+["Лицензия не?", "рұқсат"],
+["Windows не?", "жүйе"],
+["Linux артықшылығы?", "тегін"],
+["Бағдарламалау тілдері?", "python"],
+["Файл деген не?", "мәлімет"],
+["Желі деген не?", "байланыс"],
+["Интернет не?", "желі"],
+["Ақпарат деген не?", "мәлімет"]
+];
+
+const container = document.getElementById("questions");
+
+questions.forEach((q, i) => {
+    container.innerHTML += `
+    <textarea name="q${i}" placeholder="${i+1}. ${q[0]}" required></textarea>
+    `;
+});
+
+function calculateScore() {
+    let score = 0;
+    const inputs = document.querySelectorAll("textarea");
+
+    inputs.forEach((input, i) => {
+        if(input.value.toLowerCase().includes(questions[i][1])) {
+            score++;
+        }
+    });
+
+    document.getElementById("scoreInput").value = score;
+    document.getElementById("result").innerText = "Сенің балың: " + score + "/20";
+}
+</script>
+
+</body>
+</html>
